@@ -1,0 +1,56 @@
+<Page x:Class="Pr_4.Pages.Page2"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Pr_4.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Page2">
+
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <Image Grid.Row="0" Grid.ColumnSpan="2" Height="50" Source="/Resources/Image2.png" ToolTip="Формула для вычисления" Margin="0,0,0,20"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="x" ToolTip="Переменная X" VerticalAlignment="Center" Margin="0,0,10,10"/>
+        <TextBox Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" Width="120" x:Name="tb_x" ToolTip="Ввод значения X" Margin="0,0,0,10" VerticalAlignment="Center"/>
+
+        <Label Grid.Row="2" Grid.Column="0" Content="y" ToolTip="Переменная Y" VerticalAlignment="Center" Margin="0,0,10,10"/>
+        <TextBox Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Width="120" x:Name="tb_y" ToolTip="Ввод значения Y" Margin="0,0,0,10" VerticalAlignment="Center"/>
+
+        <Grid Grid.Row="3" Grid.ColumnSpan="2" Margin="0,5,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <RadioButton Grid.Column="0" GroupName="fx" Content="sh(x)" x:Name="rb_fx_shx" IsChecked="True" ToolTip="Функция гиперболического синуса" Margin="0,0,10,0" VerticalAlignment="Center"/>
+            <RadioButton Grid.Column="1" GroupName="fx" Content="x^2" x:Name="rb_fx_x2" ToolTip="Функция возведения в квадрат" Margin="0,0,10,0" VerticalAlignment="Center"/>
+            <RadioButton Grid.Column="2" GroupName="fx" Content="e^x" x:Name="rb_fx_ex" ToolTip="Экспоненциальная функция" VerticalAlignment="Center"/>
+        </Grid>
+
+        <Label Grid.Row="4" Grid.Column="0" Content="Результат" ToolTip="Результат вычислений" VerticalAlignment="Center" Margin="0,0,10,20"/>
+        <TextBox Grid.Row="4" Grid.Column="1" TextWrapping="Wrap" Width="120" IsReadOnly="True" x:Name="tb_result" ToolTip="Поле вывода результата" Margin="0,0,0,20" VerticalAlignment="Center"/>
+
+        <Grid Grid.Row="5" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="Вычислить" x:Name="btn_calc" Click="Calculate" ToolTip="Выполнить расчет" Margin="0,0,5,0" Padding="10,5"/>
+            <Button Grid.Column="1" Content="Очистить" x:Name="btn_clear" Click="Clear" ToolTip="Очистить все поля" Margin="5,0,0,0" Padding="10,5"/>
+        </Grid>
+    </Grid>
+</Page>
