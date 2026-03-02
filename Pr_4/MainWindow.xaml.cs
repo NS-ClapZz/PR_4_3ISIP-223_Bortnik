@@ -33,5 +33,10 @@ namespace Pr_4 {
         private void Button_Click_2(object sender, RoutedEventArgs e) {
             frm_main.Navigate(new Pages.Page3());
         }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e) {
+            if (MessageBox.Show("Закрыть приложение?", "Закрыть", MessageBoxButton.YesNo) == MessageBoxResult.No)
+                e.Cancel = true;
+        }
     }
 }
