@@ -34,15 +34,7 @@ namespace Pr_4.Pages {
             try {
                 double x = Convert.ToDouble(tb_x.Text);
                 double y = Convert.ToDouble(tb_y.Text);
-                double c;
-                if (x - y == 0) {
-                    c = Math.Pow(f(x), 2) + y * y + Math.Sin(y);
-                } else if (x - y > 0) {
-                    c = Math.Pow(f(x) - y, 2) + Math.Cos(y);
-                } else {
-                    c = Math.Pow(y - f(x), 2) + Math.Tan(y);
-                }
-                tb_result.Text = c.ToString();
+                tb_result.Text = Calc.f2(x, y, f).ToString();
             } catch (Exception) {
                 MessageBox.Show("Ошибка при вычислении. Проверьте корректность параметров.");
             }

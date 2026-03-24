@@ -44,7 +44,7 @@ namespace Pr_4.Pages {
                 tb_result.Clear();
                 double y;
                 for (double x = x0; x <= xk; x += dx) {
-                    y = Math.Round(0.1 * a * Math.Pow(x, 3) * Math.Tan(a - b * x), 3);
+                    y = Calc.f3(a, b, x);
                     currentSeries.Points.AddXY(x, y);
                     tb_result.Text += $"{x}: {y}\n";
                 }
